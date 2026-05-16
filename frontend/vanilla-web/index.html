@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>PocketATM — Dashboard</title>
+  <meta name="description" content="PocketATM virtual ATM card dashboard"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="sections.css"/>
+  <link rel="stylesheet" href="rewards.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">💳</div>
+    <span class="logo-text">PocketATM</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" id="nav-dashboard">🏠 <span>Dashboard</span></a>
+    <a href="#" class="nav-item" id="nav-card">💳 <span>My Card</span></a>
+    <a href="#" class="nav-item" id="nav-qr">📱 <span>QR Withdraw</span></a>
+    <a href="#" class="nav-item" id="nav-deposit">💵 <span>Deposit</span></a>
+    <a href="#" class="nav-item" id="nav-history">📋 <span>History</span></a>
+    <a href="#" class="nav-item" id="nav-rewards">🎁 <span>Rewards</span></a>
+    <a href="#" class="nav-item" id="nav-settings">⚙️ <span>Settings</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-avatar">JD</div>
+    <div class="user-info">
+      <span class="user-name">John Doe</span>
+      <span class="user-status"><span class="status-dot"></span>Active</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="page-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <span class="page-subtitle" id="pageSubtitle">Welcome back 👋</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        🔍 <input type="text" placeholder="Search transactions..." id="searchInput"/>
+      </div>
+      <button class="notif-btn" id="notifBtn">🔔<span class="notif-badge">3</span></button>
+    </div>
+  </header>
+
+  <!-- ═══════════ DASHBOARD ═══════════ -->
+  <section class="page active" id="page-dashboard">
+    <div class="stats-row">
+      <div class="stat-card" style="--accent:#7c3aed">
+        <div class="stat-icon" style="background:rgba(124,58,237,.15);color:#7c3aed">💰</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Balance</span>
+          <span class="stat-value balance-display">₹ 1,24,500</span>
+          <span class="stat-change positive">+2.4% this week</span>
+        </div>
+      </div>
+      <div class="stat-card" style="--accent:#0ea5e9">
+        <div class="stat-icon" style="background:rgba(14,165,233,.15);color:#0ea5e9">📥</div>
+        <div class="stat-info">
+          <span class="stat-label">Deposited</span>
+          <span class="stat-value">₹ 45,200</span>
+          <span class="stat-change positive">+12% this month</span>
+        </div>
+      </div>
+      <div class="stat-card" style="--accent:#f59e0b">
+        <div class="stat-icon" style="background:rgba(245,158,11,.15);color:#f59e0b">📤</div>
+        <div class="stat-info">
+          <span class="stat-label">Withdrawn</span>
+          <span class="stat-value">₹ 18,750</span>
+          <span class="stat-change negative">-3.1% this month</span>
+        </div>
+      </div>
+      <div class="stat-card" style="--accent:#10b981">
+        <div class="stat-icon" style="background:rgba(16,185,129,.15);color:#10b981">📱</div>
+        <div class="stat-info">
+          <span class="stat-label">QR Transactions</span>
+          <span class="stat-value">142</span>
+          <span class="stat-change positive">+8 this week</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-actions-row">
+      <div class="card-section">
+        <div class="section-header">
+          <h2>Virtual Card</h2>
+          <button class="btn-ghost" id="flipCardBtn">Flip Card</button>
+        </div>
+        <div class="card-3d-wrapper" id="cardWrapper">
+          <div class="atm-card" id="atmCard">
+            <div class="card-face card-front">
+              <div class="card-chip">
+                <svg width="32" height="28" viewBox="0 0 32 28" fill="none"><rect width="32" height="28" rx="4" fill="#d4a642"/><line x1="11" y1="0" x2="11" y2="28" stroke="#b8922e" stroke-width="1.5"/><line x1="21" y1="0" x2="21" y2="28" stroke="#b8922e" stroke-width="1.5"/><line x1="0" y1="9" x2="32" y2="9" stroke="#b8922e" stroke-width="1.5"/><line x1="0" y1="19" x2="32" y2="19" stroke="#b8922e" stroke-width="1.5"/></svg>
+              </div>
+              <div class="card-brand">PocketATM</div>
+              <div class="card-number">4523  ••••  ••••  7891</div>
+              <div class="card-bottom">
+                <div class="card-holder"><span class="card-label">Card Holder</span><span class="card-value">John Doe</span></div>
+                <div class="card-expiry"><span class="card-label">Expires</span><span class="card-value">09/28</span></div>
+                <div class="card-network"><div class="circle-left"></div><div class="circle-right"></div></div>
+              </div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-stripe"></div>
+              <div class="card-cvv-row"><span class="card-label">CVV</span><div class="cvv-box">•••</div></div>
+              <div class="card-back-text">This card is issued by PocketATM — RBI compliant. support@pocketatm.com</div>
+              <div class="card-brand card-brand-back">PocketATM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-section">
+        <div class="section-header"><h2>Quick Actions</h2></div>
+        <div class="actions-grid">
+          <button class="action-btn" id="actionQR" style="--btn-color:#7c3aed">
+            <div class="action-icon">📱</div>
+            <span class="action-label">Generate QR</span>
+            <span class="action-sublabel">Cardless Withdraw</span>
+          </button>
+          <button class="action-btn" id="actionDeposit" style="--btn-color:#0ea5e9">
+            <div class="action-icon">💵</div>
+            <span class="action-label">Deposit Cash</span>
+            <span class="action-sublabel">Via ATM Machine</span>
+          </button>
+          <button class="action-btn" id="actionTransfer" style="--btn-color:#10b981">
+            <div class="action-icon">➡️</div>
+            <span class="action-label">Transfer</span>
+            <span class="action-sublabel">Send to Account</span>
+          </button>
+          <button class="action-btn" id="actionBalance" style="--btn-color:#f59e0b">
+            <div class="action-icon">📋</div>
+            <span class="action-label">Transaction History</span>
+            <span class="action-sublabel">View All Activity</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="transactions-section">
+      <div class="section-header"><h2>Recent Transactions</h2><button class="btn-ghost" id="viewAllTxns">View All</button></div>
+      <div class="transactions-list" id="transactionsList"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ MY CARD ═══════════ -->
+  <section class="page" id="page-card">
+    <div class="sec-grid-2">
+      <div class="glass-panel">
+        <div class="section-header"><h2>Your Virtual Card</h2><button class="btn-ghost" id="flipCardBtn2">Flip Card</button></div>
+        <div class="card-3d-wrapper" id="cardWrapper2">
+          <div class="atm-card" id="atmCard2">
+            <div class="card-face card-front">
+              <div class="card-chip"><svg width="32" height="28" viewBox="0 0 32 28" fill="none"><rect width="32" height="28" rx="4" fill="#d4a642"/><line x1="11" y1="0" x2="11" y2="28" stroke="#b8922e" stroke-width="1.5"/><line x1="21" y1="0" x2="21" y2="28" stroke="#b8922e" stroke-width="1.5"/><line x1="0" y1="9" x2="32" y2="9" stroke="#b8922e" stroke-width="1.5"/><line x1="0" y1="19" x2="32" y2="19" stroke="#b8922e" stroke-width="1.5"/></svg></div>
+              <div class="card-brand">PocketATM</div>
+              <div class="card-number">4523  ••••  ••••  7891</div>
+              <div class="card-bottom">
+                <div class="card-holder"><span class="card-label">Card Holder</span><span class="card-value">John Doe</span></div>
+                <div class="card-expiry"><span class="card-label">Expires</span><span class="card-value">09/28</span></div>
+                <div class="card-network"><div class="circle-left"></div><div class="circle-right"></div></div>
+              </div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-stripe"></div>
+              <div class="card-cvv-row"><span class="card-label">CVV</span><div class="cvv-box">•••</div></div>
+              <div class="card-back-text">PocketATM — RBI Compliant · support@pocketatm.com</div>
+              <div class="card-brand card-brand-back">PocketATM</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-details-grid" style="margin-top:1.5rem">
+          <div class="detail-row"><span class="detail-label">Card Number</span><span class="detail-value">4523 •••• •••• 7891</span></div>
+          <div class="detail-row"><span class="detail-label">Card Type</span><span class="detail-value">Virtual Debit</span></div>
+          <div class="detail-row"><span class="detail-label">Network</span><span class="detail-value">RuPay / Visa</span></div>
+          <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value" style="color:var(--green)">● Active</span></div>
+          <div class="detail-row"><span class="detail-label">Issued On</span><span class="detail-value">01 Jan 2024</span></div>
+          <div class="detail-row"><span class="detail-label">Valid Till</span><span class="detail-value">09/2028</span></div>
+        </div>
+      </div>
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.25rem">Card Controls</h2>
+        <div class="control-item">
+          <div><div class="ctrl-label">Online Transactions</div><div class="ctrl-sub">Allow cardless web payments</div></div>
+          <label class="toggle-switch"><input type="checkbox" checked id="toggleOnline"/><span class="toggle-knob"></span></label>
+        </div>
+        <div class="control-item">
+          <div><div class="ctrl-label">ATM Withdrawals</div><div class="ctrl-sub">Allow cash withdrawals</div></div>
+          <label class="toggle-switch"><input type="checkbox" checked id="toggleAtm"/><span class="toggle-knob"></span></label>
+        </div>
+        <div class="control-item">
+          <div><div class="ctrl-label">QR Payments</div><div class="ctrl-sub">Allow QR-based withdrawals</div></div>
+          <label class="toggle-switch"><input type="checkbox" checked id="toggleQr"/><span class="toggle-knob"></span></label>
+        </div>
+        <div class="control-item">
+          <div><div class="ctrl-label">International Usage</div><div class="ctrl-sub">Allow overseas transactions</div></div>
+          <label class="toggle-switch"><input type="checkbox" id="toggleIntl"/><span class="toggle-knob"></span></label>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <button class="btn-primary" style="flex:1;min-width:120px" onclick="showToast('Card PIN reset link sent to your mobile!')">Reset PIN</button>
+          <button class="btn-outline" style="flex:1;min-width:120px;color:var(--red);border-color:var(--red)" onclick="showToast('Card temporarily blocked.',true)">Block Card</button>
+        </div>
+        <div style="margin-top:1rem">
+          <button class="btn-outline" style="width:100%" onclick="showToast('Card replacement requested!')">Request Replacement Card</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ QR WITHDRAW ═══════════ -->
+  <section class="page" id="page-qr">
+    <div class="sec-grid-2">
+      <div class="glass-panel" style="text-align:center">
+        <h2 style="margin-bottom:.5rem">Cardless QR Withdrawal</h2>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin-bottom:1.5rem">Show this QR at any PocketATM-enabled machine</p>
+        <div class="qr-display" id="qrPageCanvas" style="display:flex;align-items:center;justify-content:center;padding:.5rem"></div>
+        <div class="qr-timer" style="margin:.75rem 0 1.5rem">
+          ⏱ Expires in <span id="qrPageTimer">05:00</span>
+        </div>
+        <div style="display:flex;gap:.75rem;justify-content:center">
+          <button class="btn-primary" id="qrPageRegenerate" style="padding:.75rem 2rem">Regenerate QR</button>
+          <button class="btn-outline" id="qrSaveBtn">Save QR</button>
+        </div>
+      </div>
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.25rem">How It Works</h2>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div><div class="step-title">Generate QR Code</div><div class="step-desc">Tap "Regenerate QR" to get a fresh HMAC-signed code valid for 5 minutes.</div></div></div>
+          <div class="step-item"><div class="step-num">2</div><div><div class="step-title">Visit any Partner ATM</div><div class="step-desc">Look for the PocketATM logo on the ATM machine near you.</div></div></div>
+          <div class="step-item"><div class="step-num">3</div><div><div class="step-title">Scan & Enter Amount</div><div class="step-desc">The ATM camera scans your QR code and verifies your identity instantly.</div></div></div>
+          <div class="step-item"><div class="step-num">4</div><div><div class="step-title">Collect Cash</div><div class="step-desc">Enter your amount, confirm with PIN on the ATM, and collect your cash!</div></div></div>
+        </div>
+        <div class="info-box" style="margin-top:1.5rem">
+          <div style="color:var(--amber);font-weight:600;margin-bottom:.4rem">⚠ Security Notice</div>
+          <div style="font-size:.82rem;color:var(--text-secondary)">Never share your QR code with anyone. Each QR is single-use and expires in 5 minutes. PocketATM never asks for your PIN over phone or email.</div>
+        </div>
+        <div class="detail-row" style="margin-top:1rem"><span class="detail-label">Daily QR Limit</span><span class="detail-value">₹ 25,000</span></div>
+        <div class="detail-row"><span class="detail-label">Per Transaction</span><span class="detail-value">₹ 10,000 max</span></div>
+        <div class="detail-row"><span class="detail-label">Partner ATMs</span><span class="detail-value">2,400+ locations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ DEPOSIT ═══════════ -->
+  <section class="page" id="page-deposit">
+    <div class="sec-grid-2">
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.5rem">Deposit Cash at ATM</h2>
+        <div class="input-group">
+          <label class="input-label">Amount (₹)</label>
+          <div class="input-wrap"><span class="input-prefix">₹</span>
+            <input type="number" class="form-input" id="depositAmountField" placeholder="0.00" min="100" max="200000"/>
+          </div>
+        </div>
+        <div class="amount-presets" style="margin-top:.75rem">
+          <button class="preset-btn" data-amount="1000">₹1,000</button>
+          <button class="preset-btn" data-amount="2000">₹2,000</button>
+          <button class="preset-btn" data-amount="5000">₹5,000</button>
+          <button class="preset-btn" data-amount="10000">₹10,000</button>
+          <button class="preset-btn" data-amount="20000">₹20,000</button>
+          <button class="preset-btn" data-amount="50000">₹50,000</button>
+        </div>
+        <div class="input-group" style="margin-top:1.25rem">
+          <label class="input-label">Enter 4-Digit PIN</label>
+          <div class="pin-inputs">
+            <input type="password" class="pin-input" maxlength="1" id="pin1"/>
+            <input type="password" class="pin-input" maxlength="1" id="pin2"/>
+            <input type="password" class="pin-input" maxlength="1" id="pin3"/>
+            <input type="password" class="pin-input" maxlength="1" id="pin4"/>
+          </div>
+        </div>
+        <div class="input-group" style="margin-top:1rem">
+          <label class="input-label">ATM Reference ID (optional)</label>
+          <input type="text" class="form-input" style="padding:.8rem 1rem" placeholder="e.g. HDFC00123"/>
+        </div>
+        <button class="btn-primary" id="confirmDepositBtn" style="width:100%;margin-top:1.5rem;padding:1rem">Confirm Deposit</button>
+      </div>
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.25rem">Deposit Info</h2>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div><div class="step-title">Enter Amount & PIN</div><div class="step-desc">Fill in the exact cash amount you're depositing and your secure PIN.</div></div></div>
+          <div class="step-item"><div class="step-num">2</div><div><div class="step-title">Visit Partner ATM</div><div class="step-desc">Go to any HDFC, SBI, ICICI, Axis or partner ATM and use the Cash Deposit option.</div></div></div>
+          <div class="step-item"><div class="step-num">3</div><div><div class="step-title">Scan or Enter Card ID</div><div class="step-desc">Use your virtual card ID shown in My Card to deposit cash without a physical card.</div></div></div>
+          <div class="step-item"><div class="step-num">4</div><div><div class="step-title">Instant Credit</div><div class="step-desc">Amount is credited to your PocketATM wallet instantly upon ATM confirmation.</div></div></div>
+        </div>
+        <div class="detail-row" style="margin-top:1rem"><span class="detail-label">Daily Deposit Limit</span><span class="detail-value">₹ 2,00,000</span></div>
+        <div class="detail-row"><span class="detail-label">Per Transaction</span><span class="detail-value">₹ 50,000 max</span></div>
+        <div class="detail-row"><span class="detail-label">Current Balance</span><span class="detail-value balance-display" style="color:var(--green)">₹ 1,24,500</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ HISTORY ═══════════ -->
+  <section class="page" id="page-history">
+    <div class="glass-panel" style="margin-bottom:1.25rem">
+      <div class="history-toolbar">
+        <div class="search-bar" style="flex:1;max-width:340px">
+          🔍 <input type="text" placeholder="Search transactions..." id="historySearch"/>
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="credit">Deposits</button>
+          <button class="filter-btn" data-filter="debit">Withdrawals</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+        </div>
+        <button class="btn-ghost" id="exportPdfBtn">⬇ Export PDF</button>
+      </div>
+    </div>
+    <div class="glass-panel">
+      <div class="section-header">
+        <h2>All Transactions</h2>
+        <span id="txnCount" style="color:var(--text-muted);font-size:.82rem"></span>
+      </div>
+      <div class="transactions-list" id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SETTINGS ═══════════ -->
+  <section class="page" id="page-settings">
+    <div class="sec-grid-2">
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.5rem">Profile Information</h2>
+        <div class="input-group">
+          <label class="input-label">Full Name</label>
+          <input type="text" class="form-input" id="settingName" style="padding:.8rem 1rem" placeholder="John Doe"/>
+        </div>
+        <div class="input-group" style="margin-top:1rem">
+          <label class="input-label">Email Address</label>
+          <input type="email" class="form-input" id="settingEmail" style="padding:.8rem 1rem" placeholder="john@example.com"/>
+        </div>
+        <div class="input-group" style="margin-top:1rem">
+          <label class="input-label">Mobile Number</label>
+          <input type="tel" class="form-input" style="padding:.8rem 1rem" placeholder="+91 98765 43210" value="+91 98765 43210"/>
+        </div>
+        <div class="input-group" style="margin-top:1rem">
+          <label class="input-label">Date of Birth</label>
+          <input type="date" class="form-input" style="padding:.8rem 1rem" value="1995-03-15"/>
+        </div>
+        <button class="btn-primary" id="saveProfileBtn" style="width:100%;margin-top:1.5rem;padding:1rem">Save Profile</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <div class="glass-panel">
+          <h2 style="margin-bottom:1.25rem">Change Password</h2>
+          <div class="input-group">
+            <label class="input-label">Current Password</label>
+            <input type="password" class="form-input" id="currentPw" style="padding:.8rem 1rem" placeholder="••••••••"/>
+          </div>
+          <div class="input-group" style="margin-top:.75rem">
+            <label class="input-label">New Password</label>
+            <input type="password" class="form-input" id="newPw" style="padding:.8rem 1rem" placeholder="Min 6 characters"/>
+          </div>
+          <div class="input-group" style="margin-top:.75rem">
+            <label class="input-label">Confirm New Password</label>
+            <input type="password" class="form-input" id="confirmPw" style="padding:.8rem 1rem" placeholder="Repeat new password"/>
+          </div>
+          <button class="btn-primary" id="savePasswordBtn" style="width:100%;margin-top:1.25rem;padding:.9rem">Update Password</button>
+        </div>
+
+        <div class="glass-panel">
+          <h2 style="margin-bottom:1.25rem">Preferences</h2>
+          <div class="control-item">
+            <div><div class="ctrl-label">Email Notifications</div><div class="ctrl-sub">Transaction alerts via email</div></div>
+            <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-knob"></span></label>
+          </div>
+          <div class="control-item">
+            <div><div class="ctrl-label">SMS Alerts</div><div class="ctrl-sub">OTP and transaction SMS</div></div>
+            <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-knob"></span></label>
+          </div>
+          <div class="control-item">
+            <div><div class="ctrl-label">Biometric Login</div><div class="ctrl-sub">Use fingerprint or Face ID</div></div>
+            <label class="toggle-switch"><input type="checkbox"/><span class="toggle-knob"></span></label>
+          </div>
+          <button class="btn-outline" id="logoutBtn" style="width:100%;margin-top:1.25rem;color:var(--red);border-color:var(--red)">🚪 Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ REWARDS ═══════════ -->
+  <section class="page" id="page-rewards">
+
+    <!-- Hero Points Banner -->
+    <div class="rewards-hero">
+      <div class="rewards-hero-left">
+        <div class="rewards-coin">🪙</div>
+        <div>
+          <div class="rewards-pts-label">Your PocketPoints</div>
+          <div class="rewards-pts-value" id="rewardPointsDisplay">2,450 pts</div>
+          <div class="rewards-pts-sub">≈ ₹24.50 cashback value</div>
+        </div>
+      </div>
+      <div class="rewards-hero-right">
+        <button class="btn-primary" id="redeemBtn" style="padding:.75rem 2rem">🎁 Redeem Points</button>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-top:.5rem;text-align:center">Min 500 pts to redeem</div>
+      </div>
+    </div>
+
+    <!-- Tier Progress -->
+    <div class="glass-panel" style="margin-bottom:1.25rem">
+      <div class="section-header"><h2>Your Tier Status</h2><span id="tierBadge" class="tier-badge silver">🥈 Silver</span></div>
+      <div class="tier-row">
+        <div class="tier-item" id="tier-bronze"><div class="tier-icon">🥉</div><div class="tier-name">Bronze</div><div class="tier-req">0 – 999 pts</div></div>
+        <div class="tier-line"><div class="tier-line-fill" id="tierLineFill1"></div></div>
+        <div class="tier-item active" id="tier-silver"><div class="tier-icon">🥈</div><div class="tier-name">Silver</div><div class="tier-req">1K – 4.9K pts</div></div>
+        <div class="tier-line"><div class="tier-line-fill" id="tierLineFill2"></div></div>
+        <div class="tier-item" id="tier-gold"><div class="tier-icon">🥇</div><div class="tier-name">Gold</div><div class="tier-req">5K – 19.9K pts</div></div>
+        <div class="tier-line"><div class="tier-line-fill" id="tierLineFill3"></div></div>
+        <div class="tier-item" id="tier-platinum"><div class="tier-icon">💎</div><div class="tier-name">Platinum</div><div class="tier-req">20K+ pts</div></div>
+      </div>
+      <div style="margin-top:1.25rem">
+        <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem">
+          <span>Progress to Gold</span>
+          <span id="tierProgress">2,450 / 5,000 pts</span>
+        </div>
+        <div class="rewards-progress-bar"><div class="rewards-progress-fill" id="tierFill" style="width:49%"></div></div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-top:.4rem">Earn <strong style="color:var(--amber)">2,550 more points</strong> to reach Gold tier 🥇</div>
+      </div>
+    </div>
+
+    <div class="sec-grid-2">
+      <!-- Earn Points -->
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.25rem">Earn Points per Action</h2>
+        <div class="earn-list">
+          <div class="earn-item"><div class="earn-icon" style="background:rgba(124,58,237,.15)">📱</div><div class="earn-info"><div class="earn-action">QR Withdrawal</div><div class="earn-desc">Cardless ATM transaction</div></div><div class="earn-pts">+10 pts</div></div>
+          <div class="earn-item"><div class="earn-icon" style="background:rgba(14,165,233,.15)">💵</div><div class="earn-info"><div class="earn-action">Cash Deposit</div><div class="earn-desc">Per ₹1,000 deposited</div></div><div class="earn-pts">+5 pts</div></div>
+          <div class="earn-item"><div class="earn-icon" style="background:rgba(16,185,129,.15)">🏧</div><div class="earn-info"><div class="earn-action">ATM Withdrawal</div><div class="earn-desc">Per transaction</div></div><div class="earn-pts">+3 pts</div></div>
+          <div class="earn-item"><div class="earn-icon" style="background:rgba(245,158,11,.15)">👥</div><div class="earn-info"><div class="earn-action">Refer a Friend</div><div class="earn-desc">When they sign up & transact</div></div><div class="earn-pts">+100 pts</div></div>
+          <div class="earn-item"><div class="earn-icon" style="background:rgba(239,68,68,.15)">📅</div><div class="earn-info"><div class="earn-action">Daily Login Streak</div><div class="earn-desc">7-day login bonus</div></div><div class="earn-pts">+50 pts</div></div>
+          <div class="earn-item"><div class="earn-icon" style="background:rgba(124,58,237,.15)">✅</div><div class="earn-info"><div class="earn-action">Profile Complete</div><div class="earn-desc">All fields filled</div></div><div class="earn-pts">+25 pts</div></div>
+        </div>
+      </div>
+
+      <!-- Reward Offers -->
+      <div class="glass-panel">
+        <h2 style="margin-bottom:1.25rem">Available Rewards</h2>
+        <div class="offers-list">
+          <div class="offer-card" style="--oc:#7c3aed">
+            <div class="offer-icon">💸</div>
+            <div class="offer-info">
+              <div class="offer-title">₹25 Cashback</div>
+              <div class="offer-desc">On next QR withdrawal</div>
+              <div class="offer-cost">500 pts</div>
+            </div>
+            <button class="offer-redeem-btn" data-cost="500" data-reward="₹25 cashback on QR withdrawal">Redeem</button>
+          </div>
+          <div class="offer-card" style="--oc:#0ea5e9">
+            <div class="offer-icon">🏦</div>
+            <div class="offer-info">
+              <div class="offer-title">Zero ATM Fee</div>
+              <div class="offer-desc">Free 5 ATM transactions</div>
+              <div class="offer-cost">1,000 pts</div>
+            </div>
+            <button class="offer-redeem-btn" data-cost="1000" data-reward="Zero ATM fee for 5 transactions">Redeem</button>
+          </div>
+          <div class="offer-card" style="--oc:#10b981">
+            <div class="offer-icon">🎟️</div>
+            <div class="offer-info">
+              <div class="offer-title">₹100 Voucher</div>
+              <div class="offer-desc">Amazon / Flipkart gift card</div>
+              <div class="offer-cost">2,000 pts</div>
+            </div>
+            <button class="offer-redeem-btn" data-cost="2000" data-reward="₹100 Amazon/Flipkart voucher">Redeem</button>
+          </div>
+          <div class="offer-card" style="--oc:#f59e0b">
+            <div class="offer-icon">✈️</div>
+            <div class="offer-info">
+              <div class="offer-title">Travel Miles</div>
+              <div class="offer-desc">500 airline reward miles</div>
+              <div class="offer-cost">5,000 pts</div>
+            </div>
+            <button class="offer-redeem-btn" data-cost="5000" data-reward="500 airline reward miles">Redeem</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Points History -->
+    <div class="glass-panel" style="margin-top:1.25rem">
+      <div class="section-header"><h2>Points Activity</h2><span style="color:var(--text-muted);font-size:.82rem">Last 30 days</span></div>
+      <div class="transactions-list" id="rewardHistoryList"></div>
+    </div>
+
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div class="toast-msg" id="toastMsg">Done!</div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

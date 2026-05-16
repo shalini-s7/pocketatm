@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>PocketATM — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem}
+    .auth-wrap{width:100%;max-width:460px;position:relative;z-index:10}
+    .auth-box{background:rgba(13,14,26,.95);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:2.5rem 2rem;animation:modalIn .4s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(20px)}
+    .auth-logo{display:flex;align-items:center;gap:.75rem;justify-content:center;margin-bottom:2rem}
+    .auth-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,#7c3aed,#0ea5e9);border-radius:12px;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 0 30px rgba(124,58,237,.4)}
+    .auth-logo-text{font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,#9d5ff5,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .auth-tabs{display:flex;background:rgba(255,255,255,.04);border-radius:10px;padding:.3rem;margin-bottom:1.75rem;border:1px solid rgba(255,255,255,.08)}
+    .auth-tab{flex:1;padding:.6rem;border:none;background:none;color:#4b5280;font-family:inherit;font-size:.88rem;font-weight:600;border-radius:8px;cursor:pointer;transition:all .25s}
+    .auth-tab.active{background:linear-gradient(135deg,#7c3aed,#0ea5e9);color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.4)}
+    .auth-form{display:none;flex-direction:column;gap:1rem}
+    .auth-form.active{display:flex}
+    .lbl{font-size:.78rem;color:#8b92b8;font-weight:500;margin-bottom:.3rem;display:block}
+    .fld{width:100%;padding:.8rem 1rem;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#f0f0ff;font-size:.9rem;font-family:inherit;outline:none;transition:all .25s}
+    .fld:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+    .fld::placeholder{color:#4b5280}
+    .pw-wrap{position:relative}
+    .pw-wrap .fld{padding-right:3rem}
+    .eye-btn{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#4b5280;cursor:pointer;font-size:1rem;transition:color .2s}
+    .eye-btn:hover{color:#f0f0ff}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+    .row-mid{display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+    .chk-lbl{display:flex;align-items:center;gap:.4rem;color:#8b92b8;cursor:pointer}
+    .chk-lbl input{accent-color:#7c3aed}
+    .link{color:#9d5ff5;text-decoration:none;font-size:.8rem;transition:color .2s}.link:hover{color:#0ea5e9}
+    .btn-main{width:100%;padding:.9rem;background:linear-gradient(135deg,#7c3aed,#0ea5e9);border:none;border-radius:8px;color:#fff;font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .25s;margin-top:.25rem}
+    .btn-main:hover{opacity:.88;transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
+    .divider{display:flex;align-items:center;gap:1rem;color:#4b5280;font-size:.75rem}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+    .btn-google{width:100%;padding:.85rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#f0f0ff;font-size:.88rem;font-weight:600;font-family:inherit;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.75rem}
+    .btn-google:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+    .demo-box{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);border-radius:8px;padding:.75rem 1rem;font-size:.78rem;color:#8b92b8;line-height:1.8}
+    .demo-box strong{color:#9d5ff5}
+    .err{font-size:.75rem;color:#ef4444;margin-top:.25rem;display:none}
+    .err.show{display:block}
+    .str-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:.5rem;overflow:hidden}
+    .str-fill{height:100%;width:0;border-radius:2px;transition:all .3s}
+    .str-txt{font-size:.7rem;margin-top:.2rem}
+    .security-badges{display:flex;gap:.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
+    .badge{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:.25rem .7rem;font-size:.68rem;color:#4b5280;display:flex;align-items:center;gap:.3rem}
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">💳</div>
+        <span class="auth-logo-text">PocketATM</span>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Sign In</button>
+        <button class="auth-tab" id="tabReg">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="auth-form active" id="loginForm" novalidate autocomplete="on">
+        <button type="button" class="btn-google" id="googleBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <div class="divider">or sign in with email</div>
+        <div>
+          <label class="lbl" for="loginEmail">Email Address</label>
+          <input type="email" class="fld" id="loginEmail" placeholder="john@pocketatm.com" autocomplete="email"/>
+          <div class="err" id="eEmail">Enter a valid email address.</div>
+        </div>
+        <div>
+          <label class="lbl" for="loginPw">Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="fld" id="loginPw" placeholder="Enter your password" autocomplete="current-password"/>
+            <button type="button" class="eye-btn" data-for="loginPw">👁</button>
+          </div>
+          <div class="err" id="ePw">Wrong password. Hint: <strong>Admin@123</strong></div>
+        </div>
+        <div class="row-mid">
+          <label class="chk-lbl"><input type="checkbox" id="remember"/> Remember me</label>
+          <a href="#" class="link" id="forgotLink">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-main" id="loginBtn">🔐 Sign In to PocketATM</button>
+        <div class="divider">demo credentials</div>
+        <div class="demo-box">📧 <strong>Email:</strong> john@pocketatm.com<br>🔒 <strong>Password:</strong> Admin@123</div>
+        <div class="security-badges">
+          <span class="badge">🔒 256-bit SSL</span>
+          <span class="badge">🛡️ RBI Compliant</span>
+          <span class="badge">✅ PCI-DSS</span>
+        </div>
+      </form>
+
+      <!-- REGISTER -->
+      <form class="auth-form" id="regForm" novalidate autocomplete="on">
+        <button type="button" class="btn-google" id="googleRegBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Sign up with Google
+        </button>
+        <div class="divider">or create with email</div>
+        <div class="form-row">
+          <div><label class="lbl">First Name</label><input type="text" class="fld" id="rFirst" placeholder="John"/><div class="err" id="eFirst">Required.</div></div>
+          <div><label class="lbl">Last Name</label><input type="text" class="fld" id="rLast" placeholder="Doe"/></div>
+        </div>
+        <div><label class="lbl">Email Address</label><input type="email" class="fld" id="rEmail" placeholder="john@example.com" autocomplete="email"/><div class="err" id="eREmail">Valid email required.</div></div>
+        <div><label class="lbl">Mobile Number</label><input type="tel" class="fld" id="rPhone" placeholder="+91 98765 43210"/></div>
+        <div>
+          <label class="lbl">Password</label>
+          <div class="pw-wrap"><input type="password" class="fld" id="rPw" placeholder="Min 8 chars, 1 uppercase, 1 number"/><button type="button" class="eye-btn" data-for="rPw">👁</button></div>
+          <div class="str-bar"><div class="str-fill" id="strFill"></div></div>
+          <div class="str-txt" id="strTxt"></div>
+        </div>
+        <div>
+          <label class="lbl">Confirm Password</label>
+          <div class="pw-wrap"><input type="password" class="fld" id="rCf" placeholder="Repeat password"/><button type="button" class="eye-btn" data-for="rCf">👁</button></div>
+          <div class="err" id="eCf">Passwords do not match.</div>
+        </div>
+        <label class="chk-lbl"><input type="checkbox" id="terms"/> I agree to the <a href="#" class="link">Terms</a> & <a href="#" class="link">Privacy Policy</a></label>
+        <div class="err" id="eTerms">Please accept the terms.</div>
+        <button type="submit" class="btn-main">🚀 Create Account</button>
+        <div class="security-badges"><span class="badge">🔒 AES-256 Encrypted</span><span class="badge">🛡️ HMAC Verified</span></div>
+      </form>
+    </div>
+  </div>
+
+<script>
+// Redirect if already logged in
+if(sessionStorage.getItem('patm_user')) location.href='index.html';
+
+// Tabs
+document.getElementById('tabLogin').onclick=()=>{
+  tabLogin.classList.add('active');tabReg.classList.remove('active');
+  loginForm.classList.add('active');regForm.classList.remove('active');
+};
+document.getElementById('tabReg').onclick=()=>{
+  tabReg.classList.add('active');tabLogin.classList.remove('active');
+  regForm.classList.add('active');loginForm.classList.remove('active');
+};
+
+// Eye toggles
+document.querySelectorAll('.eye-btn').forEach(btn=>{
+  btn.onclick=()=>{ const f=document.getElementById(btn.dataset.for); f.type=f.type==='password'?'text':'password'; };
+});
+
+// Password strength
+document.getElementById('rPw').oninput=function(){
+  const v=this.value,f=document.getElementById('strFill'),t=document.getElementById('strTxt');
+  let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  const L=[{p:'0%',c:'transparent',l:''},{p:'25%',c:'#ef4444',l:'Weak'},{p:'50%',c:'#f59e0b',l:'Fair'},{p:'75%',c:'#0ea5e9',l:'Good'},{p:'100%',c:'#10b981',l:'Strong ✓'}];
+  f.style.width=v?L[s].p:'0%';f.style.background=L[s].c;t.textContent=v?L[s].l:'';t.style.color=L[s].c;
+};
+
+// Forgot password
+document.getElementById('forgotLink').onclick=e=>{
+  e.preventDefault();
+  const em=document.getElementById('loginEmail').value.trim();
+  if(!em){document.getElementById('loginEmail').focus();return;}
+  alert('✅ Password reset link sent to: '+em+'\n\nCheck your inbox.');
+};
+
+// Google login (simulated)
+const googleLogin=()=>{
+  const fakeUser={name:'Google User',email:'user@gmail.com',password:'',provider:'google'};
+  sessionStorage.setItem('patm_user',JSON.stringify(fakeUser));
+  location.href='index.html';
+};
+document.getElementById('googleBtn').onclick=googleLogin;
+document.getElementById('googleRegBtn').onclick=googleLogin;
+
+// USERS store (simulate backend)
+const USERS=[{email:'john@pocketatm.com',password:btoa('Admin@123'),name:'John Doe',provider:'email'}];
+
+// Login
+document.getElementById('loginForm').onsubmit=function(e){
+  e.preventDefault();
+  let ok=true;
+  document.querySelectorAll('.err').forEach(el=>el.classList.remove('show'));
+  const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pw=document.getElementById('loginPw').value;
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('eEmail').classList.add('show');ok=false;}
+  if(!pw){document.getElementById('ePw').classList.add('show');ok=false;}
+  if(!ok)return;
+  const u=USERS.find(u=>u.email===email&&u.password===btoa(pw));
+  if(!u){document.getElementById('ePw').classList.add('show');return;}
+  // Store sanitized user (never store password in session)
+  sessionStorage.setItem('patm_user',JSON.stringify({name:u.name,email:u.email,provider:'email',loggedAt:Date.now()}));
+  const btn=document.getElementById('loginBtn');
+  btn.textContent='Signing in…';btn.disabled=true;
+  setTimeout(()=>location.href='index.html',700);
+};
+
+// Register
+document.getElementById('regForm').onsubmit=function(e){
+  e.preventDefault();
+  let ok=true;
+  document.querySelectorAll('.err').forEach(el=>el.classList.remove('show'));
+  const first=document.getElementById('rFirst').value.trim();
+  const email=document.getElementById('rEmail').value.trim().toLowerCase();
+  const pw=document.getElementById('rPw').value;
+  const cf=document.getElementById('rCf').value;
+  const terms=document.getElementById('terms').checked;
+  if(!first){document.getElementById('eFirst').classList.add('show');ok=false;}
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('eREmail').classList.add('show');ok=false;}
+  if(pw!==cf){document.getElementById('eCf').classList.add('show');ok=false;}
+  if(pw.length<6){document.getElementById('eCf').textContent='Password too short (min 6 chars).';document.getElementById('eCf').classList.add('show');ok=false;}
+  if(!terms){document.getElementById('eTerms').classList.add('show');ok=false;}
+  if(!ok)return;
+  const last=document.getElementById('rLast').value.trim();
+  const newUser={email,password:btoa(pw),name:first+(last?' '+last:''),provider:'email'};
+  USERS.push(newUser);
+  sessionStorage.setItem('patm_user',JSON.stringify({name:newUser.name,email,provider:'email',loggedAt:Date.now()}));
+  setTimeout(()=>location.href='index.html',700);
+};
+</script>
+</body>
+</html>

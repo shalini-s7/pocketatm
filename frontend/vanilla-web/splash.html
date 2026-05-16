@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>PocketATM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#07080f;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;font-family:'Outfit',sans-serif;overflow:hidden}
+    .orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none}
+    .o1{width:500px;height:500px;background:rgba(124,58,237,.2);top:-100px;left:-100px}
+    .o2{width:400px;height:400px;background:rgba(14,165,233,.15);bottom:-100px;right:-100px}
+    .splash-logo{display:flex;align-items:center;gap:1.2rem;opacity:0;transform:scale(.7);animation:popIn .8s cubic-bezier(.34,1.56,.64,1) .3s forwards}
+    .splash-icon{width:72px;height:72px;background:linear-gradient(135deg,#7c3aed,#0ea5e9);border-radius:20px;display:grid;place-items:center;font-size:2rem;box-shadow:0 0 60px rgba(124,58,237,.5)}
+    .splash-name{font-size:2.8rem;font-weight:800;background:linear-gradient(90deg,#9d5ff5,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .splash-tag{color:#4b5280;font-size:.9rem;text-align:center;margin-top:.75rem;opacity:0;animation:fadeUp .6s ease 1s forwards;letter-spacing:2px;text-transform:uppercase}
+    .loader{margin-top:3rem;width:48px;height:48px;border:3px solid rgba(124,58,237,.2);border-top-color:#7c3aed;border-radius:50%;animation:spin .8s linear infinite;opacity:0;animation:spin .8s linear infinite,fadeUp .4s ease 1.4s forwards}
+    @keyframes popIn{to{opacity:1;transform:scale(1)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="splash-logo">
+    <div class="splash-icon">💳</div>
+    <span class="splash-name">PocketATM</span>
+  </div>
+  <div class="splash-tag">Your Virtual ATM Card</div>
+  <div class="loader"></div>
+  <script>
+    setTimeout(()=>{ window.location.href='login.html'; }, 2800);
+  </script>
+</body>
+</html>
